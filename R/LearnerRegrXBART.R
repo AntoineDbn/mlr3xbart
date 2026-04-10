@@ -37,16 +37,19 @@ LearnerRegrXBART = R6::R6Class("LearnerRegrXBART",
                                
                                private = list(
                                  .train = function(task) {
+                                   # On récupère toutes les valeurs des paramètres validées par paradox [cite: 927, 960]
                                    pars = self$param_set$get_values(tags = "train")
+                                   
+                                   # Préparation des données matricielles [cite: 958]
                                    data = task$data()
                                    X = as.matrix(data[, task$feature_names, with = FALSE])
                                    y = as.matrix(data[[task$target_names]])
                                    
+                                   # On utilise invoke sans répéter num_trees ou num_sweeps séparément
+                                   # car ils sont déjà inclus dans la liste 'pars' [cite: 966]
                                    mlr3misc::invoke(XBART::XBART, 
                                                     X = X, 
                                                     y = y, 
-                                                    num_sweeps = pars$num_sweeps %||% 40,
-                                                    num_trees = pars$num_trees %||% 100,
                                                     .args = pars)
                                  },
                                  
