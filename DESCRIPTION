@@ -1,8 +1,8 @@
 Package: mlr3xbart
 Title: XBART Learner for mlr3
 Version: 0.0.1
-Authors@R: person("Antoine", "Nom", email = "votre@email.com", role = c("aut", "cre"))
-Description: Provides the XBART learner for the mlr3 framework.
+Authors@R: person("Antoine", "Dbn", email = "votre@email.com", role = c("aut", "cre"))
+Description: Provides the Accelerated BART (XBART) learner for the mlr3 framework.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true

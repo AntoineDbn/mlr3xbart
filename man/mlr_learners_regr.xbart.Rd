@@ -5,7 +5,8 @@
 \alias{LearnerRegrXBART}
 \title{Regression XBART Learner}
 \description{
-Accelerated BART regression.
+Accelerated BART (XBART) regression learner.
+Calls [XBART::XBART] from the 'XBART' package.
 }
 \section{Super classes}{
 \code{\link[mlr3:Learner]{mlr3::Learner}} -> \code{\link[mlr3:LearnerRegr]{mlr3::LearnerRegr}} -> \code{LearnerRegrXBART}
@@ -39,6 +40,7 @@ Accelerated BART regression.
 \if{html}{\out{<a id="method-LearnerRegrXBART-new"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerRegrXBART-new}{}}}
 \subsection{Method \code{new()}}{
+Creates a new instance of this [R6][R6::R6Class] class.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{LearnerRegrXBART$new()}\if{html}{\out{</div>}}
 }

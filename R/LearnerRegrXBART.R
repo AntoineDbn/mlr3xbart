@@ -4,13 +4,19 @@
 #' @import R6
 #' @import XBART
 NULL
+
 #' @title Regression XBART Learner
 #' @name mlr_learners_regr.xbart
-#' @description Accelerated BART regression.
+#' @description
+#' Accelerated BART (XBART) regression learner.
+#' Calls [XBART::XBART] from the 'XBART' package.
+#'
 #' @export
 LearnerRegrXBART = R6::R6Class("LearnerRegrXBART",
                                inherit = mlr3::LearnerRegr,
                                public = list(
+                                 #' @description
+                                 #' Creates a new instance of this [R6][R6::R6Class] class.
                                  initialize = function() {
                                    ps = paradox::ps(
                                      num_sweeps = paradox::p_int(lower = 1, default = 40, tags = "train"),
@@ -36,7 +42,6 @@ LearnerRegrXBART = R6::R6Class("LearnerRegrXBART",
                                    X = as.matrix(data[, task$feature_names, with = FALSE])
                                    y = as.matrix(data[[task$target_names]])
                                    
-                                   # Appel à XBART avec gestion des paramètres manquants
                                    mlr3misc::invoke(XBART::XBART, 
                                                     X = X, 
                                                     y = y, 
@@ -47,11 +52,7 @@ LearnerRegrXBART = R6::R6Class("LearnerRegrXBART",
                                  
                                  .predict = function(task) {
                                    X = as.matrix(task$data(cols = task$feature_names))
-                                   # predict sur un objet XBART renvoie une liste/matrice de yhats
                                    preds = predict(self$model, X)
-                                   
-                                   # mlr3 attend un vecteur de moyennes pour la régression
-                                   # On fait la moyenne sur les sweeps (colonnes)
                                    response = rowMeans(preds)
                                    
                                    list(response = response)
