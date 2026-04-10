@@ -1,0 +1,7 @@
+devtools::document()
+install.packages("devtools")
+devtools::document()
+devtools::document()
+devtools::document()
+devtools::document()
+install.packages("devtools")
